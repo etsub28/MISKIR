@@ -1,12 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: Georgia, "Noto Serif Ethiopic", "Liberation Serif", "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Noto Serif Ethiopic", "Liberation Serif", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-cream: #FAF7F2;
+  --color-sand: #F4EFE6;
+  --color-card: #FFFFFF;
+  --color-border-warm: #E5DDD0;
+  --color-ink: #1C1917;
+  --color-muted: #6E675F;
+  --color-burgundy: #73223A;
+  --color-burgundy-dark: #5B192D;
+  --color-rose-tint: #F3E6EA;
 }
 
 @layer base {
   body {
-    font-family: var(--font-serif);
+    background-color: #FAF7F2;
+    color: #1C1917;
+    font-family: var(--font-sans);
   }
 }

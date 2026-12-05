@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
-import Masthead from '../components/Masthead.jsx';
+import WorkspaceLayout from '../components/WorkspaceLayout.jsx';
 import { api } from '../api/client.js';
 
 export default function SettingsPage() {
@@ -70,69 +70,67 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <Masthead />
-
-      <main className="mx-auto max-w-3xl px-4 py-8 font-sans space-y-6">
+    <WorkspaceLayout user={user}>
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-stone-900">Account Settings</h2>
-            <p className="mt-1 text-sm text-stone-600">
+            <h1 className="font-serif text-3xl font-bold text-[#1C1917]">Account &amp; Privacy</h1>
+            <p className="mt-1 text-sm text-[#6E675F]">
               Signed in as {user?.identifier || 'account holder'}.
             </p>
           </div>
           <Link
             to="/dashboard"
-            className="inline-flex min-h-11 items-center border border-stone-400 bg-white px-4 py-2 text-sm font-medium"
+            className="inline-flex min-h-11 items-center rounded-md border border-[#D8CFC0] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F4EFE6]"
           >
-            Back to Dashboard
+            Back to Overview
           </Link>
         </div>
 
         {statusMsg ? (
-          <p role="status" className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+          <p role="status" className="rounded-md border border-[#C3D9C8] bg-[#E4ECE6] px-3 py-2 text-sm text-[#2F5A3D]">
             {statusMsg}
           </p>
         ) : null}
 
         {errorMsg ? (
-          <p role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p role="alert" className="rounded-md border border-[#E2B4BE] bg-[#F3E6EA] px-3 py-2 text-sm text-[#73223A]">
             {errorMsg}
           </p>
         ) : null}
 
-        <section className="border border-stone-300 bg-white p-5 space-y-3">
-          <h3 className="font-serif text-lg font-bold text-stone-900">Session</h3>
-          <p className="text-sm text-stone-600">
+        <section className="space-y-3 rounded-lg border border-[#E5DDD0] bg-white p-6">
+          <h2 className="font-serif text-xl font-bold text-[#1C1917]">Session</h2>
+          <p className="text-sm text-[#6E675F]">
             End your current session on this browser when you finish.
           </p>
           <button
             type="button"
             onClick={handleSignOut}
-            className="min-h-11 border border-stone-900 bg-white px-4 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100"
+            className="min-h-11 rounded-md border border-[#73223A] bg-white px-4 py-2 text-sm font-semibold text-[#73223A] hover:bg-[#F3E6EA]"
           >
             Sign Out
           </button>
         </section>
 
-        <section className="border border-stone-300 bg-white p-5 space-y-3">
-          <h3 className="font-serif text-lg font-bold text-stone-900">Delete Individual Incidents</h3>
+        <section className="space-y-3 rounded-lg border border-[#E5DDD0] bg-white p-6">
+          <h2 className="font-serif text-xl font-bold text-[#1C1917]">Delete Individual Incidents</h2>
           {loading ? (
-            <p className="text-sm text-stone-600" role="status">
+            <p className="text-sm text-[#6E675F]" role="status">
               Loading incidents...
             </p>
           ) : incidents.length === 0 ? (
-            <p className="text-sm text-stone-600">No saved incidents.</p>
+            <p className="text-sm text-[#6E675F]">No saved incidents.</p>
           ) : (
             <ul className="space-y-2">
               {incidents.map((item) => (
                 <li
                   key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-2 border border-stone-200 bg-stone-50 p-3 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-3 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-stone-900">{item.title || 'Untitled draft'}</p>
-                    <p className="text-xs text-stone-600">
+                    <p className="font-medium text-[#1C1917]">{item.title || 'Untitled draft'}</p>
+                    <p className="text-xs text-[#6E675F]">
                       {item.incident_type || 'other'}
                       {item.platform ? ` • ${item.platform}` : ''}
                     </p>
@@ -140,7 +138,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => handleDeleteIncident(item.id)}
-                    className="min-h-11 border border-red-300 bg-white px-3 py-2 text-xs font-medium text-red-800 hover:bg-red-50"
+                    className="min-h-11 rounded-md border border-[#E2B4BE] bg-white px-3 py-2 text-xs font-semibold text-[#73223A] hover:bg-[#F3E6EA]"
                   >
                     Delete Incident
                   </button>
@@ -150,19 +148,19 @@ export default function SettingsPage() {
           )}
         </section>
 
-        <section className="border border-red-300 bg-white p-5 space-y-3">
-          <h3 className="font-serif text-lg font-bold text-red-900">Delete Account</h3>
-          <p className="text-sm text-stone-700">
+        <section className="space-y-3 rounded-lg border border-[#E2B4BE] bg-white p-6">
+          <h2 className="font-serif text-xl font-bold text-[#73223A]">Delete Account</h2>
+          <p className="text-sm text-[#5C554E]">
             Deleting your account permanently removes your login, incidents, evidence metadata,
             reports, and handoff logs from the server. This cannot be undone.
           </p>
 
-          <label className="flex min-h-11 cursor-pointer items-start gap-2 border border-red-200 bg-red-50 p-3 text-sm text-red-950">
+          <label className="flex min-h-11 cursor-pointer items-start gap-2 rounded-md border border-[#E2B4BE] bg-[#F3E6EA] p-3 text-sm text-[#4F1627]">
             <input
               type="checkbox"
               checked={confirmDeleteAccount}
               onChange={(e) => setConfirmDeleteAccount(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-red-800"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#73223A]"
             />
             <span>I understand this will permanently delete my account and all saved records.</span>
           </label>
@@ -171,12 +169,12 @@ export default function SettingsPage() {
             type="button"
             disabled={!confirmDeleteAccount || busy}
             onClick={handleDeleteAccount}
-            className="min-h-11 bg-red-800 px-4 py-2 text-sm font-medium text-white hover:bg-red-900 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? 'Deleting...' : 'Delete Account Permanently'}
           </button>
         </section>
-      </main>
-    </div>
+      </div>
+    </WorkspaceLayout>
   );
 }

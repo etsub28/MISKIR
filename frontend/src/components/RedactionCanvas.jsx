@@ -21,7 +21,6 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
   const [originalHash, setOriginalHash] = useState('');
   const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
 
-  // History of rectangle lists for undo/redo
   const [history, setHistory] = useState([[]]);
   const [historyIdx, setHistoryIdx] = useState(0);
   const [draftRect, setDraftRect] = useState(null);
@@ -170,7 +169,6 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
     const ctx = offscreen.getContext('2d');
     if (!ctx) return;
 
-    // Draw untouched original, then solid opaque black rectangles (never blur).
     ctx.drawImage(imgRef.current, 0, 0, offscreen.width, offscreen.height);
     ctx.fillStyle = '#000000';
     for (const r of rects) {
@@ -229,13 +227,13 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
   return (
     <section
       aria-label="Local evidence redaction and fingerprint tool"
-      className="space-y-4 border border-stone-300 bg-white p-5 font-sans"
+      className="space-y-4 rounded-lg border border-[#E5DDD0] bg-white p-6"
     >
       <div>
-        <h3 className="font-serif text-lg font-bold text-stone-900">
+        <h2 className="font-serif text-xl font-bold text-[#1C1917]">
           Add Local Evidence &amp; Redact
-        </h3>
-        <p className="mt-1 text-xs text-stone-600">
+        </h2>
+        <p className="mt-1 text-xs text-[#6E675F]">
           Your image stays in your browser and is never uploaded. Draw solid black boxes over names,
           faces, phone numbers, or other sensitive details before exporting a separate redacted copy.
         </p>
@@ -244,7 +242,7 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
       <div>
         <label
           htmlFor="evidence-file-input"
-          className="inline-flex min-h-11 cursor-pointer items-center border border-stone-900 bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800"
+          className="inline-flex min-h-11 cursor-pointer items-center rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D]"
         >
           Choose Screenshot or Image
         </label>
@@ -256,8 +254,8 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
           className="sr-only"
         />
         {file ? (
-          <p className="mt-2 text-xs text-stone-700">
-            Selected: <strong>{file.name}</strong> ({formatBytes(file.size)})
+          <p className="mt-2 text-xs text-[#5C554E]">
+            Selected: <strong className="text-[#1C1917]">{file.name}</strong> ({formatBytes(file.size)})
           </p>
         ) : null}
       </div>
@@ -276,7 +274,7 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
               type="button"
               onClick={handleUndo}
               disabled={!canUndo}
-              className="min-h-11 border border-stone-400 px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-100 disabled:opacity-40"
+              className="min-h-11 rounded-md border border-[#D8CFC0] bg-white px-3 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F4EFE6] disabled:opacity-40"
             >
               Undo
             </button>
@@ -284,20 +282,20 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
               type="button"
               onClick={handleRedo}
               disabled={!canRedo}
-              className="min-h-11 border border-stone-400 px-3 py-2 text-xs font-medium text-stone-800 hover:bg-stone-100 disabled:opacity-40"
+              className="min-h-11 rounded-md border border-[#D8CFC0] bg-white px-3 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F4EFE6] disabled:opacity-40"
             >
               Redo
             </button>
             <button
               type="button"
               onClick={handleExportRedacted}
-              className="min-h-11 border border-stone-900 bg-stone-100 px-4 py-2 text-xs font-medium text-stone-900 hover:bg-stone-200"
+              className="min-h-11 rounded-md border border-[#73223A] bg-[#F3E6EA] px-4 py-2 text-xs font-semibold text-[#73223A] hover:bg-[#EAD4DB]"
             >
               Export Separate Redacted Copy ({rects.length} boxes)
             </button>
           </div>
 
-          <div className="overflow-x-auto border border-stone-300 bg-stone-100 p-2">
+          <div className="overflow-x-auto rounded-md border border-[#E5DDD0] bg-[#F4EFE6] p-2">
             <canvas
               ref={canvasRef}
               width={imgSize.width || 1}
@@ -313,15 +311,15 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
           </div>
 
           {redactedUrl ? (
-            <div className="border border-stone-300 bg-stone-50 p-3 text-xs">
+            <div className="rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-medium text-stone-900">
+                <span className="font-medium text-[#1C1917]">
                   Redacted PNG ready ({formatBytes(redactedSize)})
                 </span>
                 <a
                   href={redactedUrl}
                   download={`redacted-${file?.name?.replace(/\.[^.]+$/, '') || 'evidence'}.png`}
-                  className="inline-flex min-h-11 items-center border border-stone-900 bg-white px-3 py-2 font-medium text-stone-900 hover:bg-stone-100"
+                  className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] bg-white px-3 py-2 font-semibold text-[#73223A] hover:bg-[#F3E6EA]"
                 >
                   Download Redacted Copy
                 </a>
@@ -329,28 +327,28 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
             </div>
           ) : null}
 
-          <div className="space-y-2 border border-stone-200 bg-stone-50 p-3 text-xs text-stone-700">
+          <div className="space-y-2 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-4 text-xs text-[#5C554E]">
             <div>
-              <span className="font-semibold text-stone-900">
+              <span className="font-semibold text-[#1C1917]">
                 File integrity fingerprint (original):
               </span>
-              <code className="mt-0.5 block break-all font-mono text-[11px] text-stone-800">
+              <code className="mt-0.5 block break-all font-mono text-[11px] text-[#3C3732]">
                 {originalHash || 'Computing...'}
               </code>
             </div>
 
             {redactedHash ? (
               <div>
-                <span className="font-semibold text-stone-900">
+                <span className="font-semibold text-[#1C1917]">
                   File integrity fingerprint (redacted copy):
                 </span>
-                <code className="mt-0.5 block break-all font-mono text-[11px] text-stone-800">
+                <code className="mt-0.5 block break-all font-mono text-[11px] text-[#3C3732]">
                   {redactedHash}
                 </code>
               </div>
             ) : null}
 
-            <p className="border-t border-stone-200 pt-2 text-[11px] leading-relaxed text-stone-600">
+            <p className="border-t border-[#E5DDD0] pt-2 text-[11px] leading-relaxed text-[#6E675F]">
               <strong>What a file integrity fingerprint does and doesn&apos;t prove:</strong> This
               SHA-256 fingerprint lets you check later whether the exact file bytes changed since
               this fingerprint was recorded. It does not prove who created the image, when an event
@@ -359,7 +357,7 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
           </div>
 
           <div>
-            <label htmlFor="evidence-notes" className="block text-sm font-medium text-stone-800">
+            <label htmlFor="evidence-notes" className="block text-sm font-medium text-[#1C1917]">
               Notes about this file (optional)
             </label>
             <input
@@ -368,14 +366,14 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g., Screenshot of message thread before account was deleted"
-              className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900"
+              className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917]"
             />
           </div>
 
           {statusMsg ? (
             <p
               role="status"
-              className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+              className="rounded-md border border-[#C3D9C8] bg-[#E4ECE6] px-3 py-2 text-sm text-[#2F5A3D]"
             >
               {statusMsg}
             </p>
@@ -384,7 +382,7 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
           {errorMsg ? (
             <p
               role="alert"
-              className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800"
+              className="rounded-md border border-[#E2B4BE] bg-[#F3E6EA] px-3 py-2 text-sm text-[#73223A]"
             >
               {errorMsg}
             </p>
@@ -394,7 +392,7 @@ export default function RedactionCanvas({ incidentId, onSaved }) {
             type="button"
             onClick={handleSaveMetadata}
             disabled={saving || !originalHash}
-            className="min-h-11 w-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60 sm:w-auto"
+            className="min-h-11 w-full rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D] disabled:opacity-60 sm:w-auto"
           >
             {saving ? 'Saving...' : 'Save Metadata & Fingerprints'}
           </button>

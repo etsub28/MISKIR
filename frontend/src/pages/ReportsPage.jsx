@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import Masthead from '../components/Masthead.jsx';
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
+import WorkspaceLayout from '../components/WorkspaceLayout.jsx';
 import ConsentReview from '../components/ConsentReview.jsx';
 import { api } from '../api/client.js';
 import { formatBytes } from '../utils/hash.js';
@@ -24,6 +24,7 @@ const SHARE_STATUS_OPTIONS = [
 ];
 
 export default function ReportsPage() {
+  const { user } = useOutletContext() || {};
   const [searchParams] = useSearchParams();
   const initialIncidentId = searchParams.get('incidentId') || '';
 
@@ -184,36 +185,40 @@ export default function ReportsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <Masthead />
-
-      <main className="mx-auto max-w-4xl px-4 py-8 font-sans space-y-6">
+    <WorkspaceLayout user={user}>
+      <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl font-bold">Reports &amp; Review</h2>
+          <div>
+            <h1 className="font-serif text-3xl font-bold text-[#1C1917]">My Reports &amp; Review</h1>
+            <p className="mt-1 text-sm text-[#6E675F]">
+              Preparing a report does not send it to an authority. Choose what to include before
+              exporting.
+            </p>
+          </div>
           <Link
             to="/dashboard"
-            className="inline-flex min-h-11 items-center border border-stone-400 bg-white px-4 py-2 text-sm font-medium"
+            className="inline-flex min-h-11 items-center rounded-md border border-[#D8CFC0] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F4EFE6]"
           >
-            Back to Dashboard
+            Back to Overview
           </Link>
         </div>
 
         {loading ? (
-          <p className="text-sm text-stone-600" role="status">
+          <p className="text-sm text-[#6E675F]" role="status">
             Loading report builder...
           </p>
         ) : incidents.length === 0 ? (
-          <div className="border border-stone-300 bg-white p-5 text-sm text-stone-700">
+          <div className="rounded-lg border border-[#E5DDD0] bg-white p-6 text-sm text-[#5C554E]">
             Create an incident draft first before building a report.{' '}
-            <Link to="/incidents/new" className="font-medium underline">
-              Create incident
+            <Link to="/incidents/new" className="font-semibold text-[#73223A] underline">
+              Report an incident
             </Link>
           </div>
         ) : (
           <>
-            <section className="space-y-4 border border-stone-300 bg-white p-5">
+            <section className="space-y-4 rounded-lg border border-[#E5DDD0] bg-white p-6">
               <div>
-                <label htmlFor="report-incident" className="block text-sm font-medium">
+                <label htmlFor="report-incident" className="block text-sm font-medium text-[#1C1917]">
                   Incident to summarize
                 </label>
                 <select
@@ -223,7 +228,7 @@ export default function ReportsPage() {
                     setSelectedIncidentId(e.target.value);
                     setSavedReport(null);
                   }}
-                  className="mt-1 min-h-11 w-full border border-stone-400 bg-white px-3 py-2 text-sm"
+                  className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917]"
                 >
                   {incidents.map((inc) => (
                     <option key={inc.id} value={inc.id}>
@@ -234,7 +239,7 @@ export default function ReportsPage() {
               </div>
 
               <div>
-                <label htmlFor="report-title" className="block text-sm font-medium">
+                <label htmlFor="report-title" className="block text-sm font-medium text-[#1C1917]">
                   Report title
                 </label>
                 <input
@@ -242,23 +247,23 @@ export default function ReportsPage() {
                   type="text"
                   value={reportTitle}
                   onChange={(e) => setReportTitle(e.target.value)}
-                  className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm"
+                  className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917]"
                 />
               </div>
 
               <div>
-                <p className="text-sm font-medium text-stone-800">Select incident fields to include</p>
+                <p className="text-sm font-medium text-[#1C1917]">Select incident fields to include</p>
                 <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {FIELD_OPTIONS.map((opt) => (
                     <label
                       key={opt.key}
-                      className="flex min-h-11 cursor-pointer items-center gap-2 border border-stone-200 bg-stone-50 px-3 py-2 text-sm"
+                      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-sm"
                     >
                       <input
                         type="checkbox"
                         checked={Boolean(selectedFields[opt.key])}
                         onChange={() => toggleField(opt.key)}
-                        className="h-4 w-4 accent-stone-900"
+                        className="h-4 w-4 accent-[#73223A]"
                       />
                       <span>{opt.label}</span>
                     </label>
@@ -267,11 +272,11 @@ export default function ReportsPage() {
               </div>
 
               <div>
-                <p className="text-sm font-medium text-stone-800">
+                <p className="text-sm font-medium text-[#1C1917]">
                   Select evidence metadata to include ({selectedEvidenceIds.length}/{evidence.length})
                 </p>
                 {evidence.length === 0 ? (
-                  <p className="mt-1 text-xs text-stone-600">
+                  <p className="mt-1 text-xs text-[#6E675F]">
                     No evidence metadata recorded for this incident.
                   </p>
                 ) : (
@@ -279,13 +284,13 @@ export default function ReportsPage() {
                     {evidence.map((ev) => (
                       <label
                         key={ev.id}
-                        className="flex min-h-11 cursor-pointer items-start gap-3 border border-stone-200 bg-stone-50 p-3 text-xs"
+                        className="flex min-h-11 cursor-pointer items-start gap-3 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-3 text-xs"
                       >
                         <input
                           type="checkbox"
                           checked={selectedEvidenceIds.includes(ev.id)}
                           onChange={() => toggleEvidence(ev.id)}
-                          className="mt-0.5 h-4 w-4 shrink-0 accent-stone-900"
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-[#73223A]"
                         />
                         <span className="break-all">
                           <strong>{ev.file_name}</strong> ({formatBytes(Number(ev.byte_size))}) —
@@ -301,7 +306,7 @@ export default function ReportsPage() {
               </div>
 
               <div>
-                <label htmlFor="report-summary" className="block text-sm font-medium">
+                <label htmlFor="report-summary" className="block text-sm font-medium text-[#1C1917]">
                   Additional summary note (optional)
                 </label>
                 <textarea
@@ -309,15 +314,15 @@ export default function ReportsPage() {
                   rows={3}
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
-                  className="mt-1 w-full border border-stone-400 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917]"
                 />
               </div>
             </section>
 
-            <section aria-label="On-screen report review" className="space-y-4 border border-stone-300 bg-white p-5">
-              <h3 className="font-serif text-lg font-bold text-stone-900">On-Screen Review</h3>
+            <section aria-label="On-screen report review" className="space-y-4 rounded-lg border border-[#E5DDD0] bg-white p-6">
+              <h2 className="font-serif text-xl font-bold text-[#1C1917]">On-Screen Review</h2>
 
-              <div className="border border-stone-200 bg-stone-50 p-4 text-xs space-y-2 text-stone-800">
+              <div className="space-y-2 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-4 text-xs text-[#3C3732]">
                 <p>
                   <strong>Title:</strong> {reportTitle}
                 </p>
@@ -364,13 +369,13 @@ export default function ReportsPage() {
                 ) : null}
               </div>
 
-              <div role="note" className="border border-stone-300 bg-stone-100 p-3 text-xs text-stone-700">
+              <div role="note" className="rounded-md border border-[#E5DDD0] bg-[#F4EFE6] p-3 text-xs text-[#5C554E]">
                 <strong>Limitations note:</strong> This summary reflects your selected fields and
                 metadata. SHA-256 values are <em>file integrity fingerprints</em> (they check
                 whether file bytes changed, not who created them or whether content is authentic).
               </div>
 
-              <div className="border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 space-y-2">
+              <div className="space-y-2 rounded-md border border-[#E6D4B8] bg-[#FAF3E6] p-3 text-xs text-[#5E4720]">
                 <p>
                   <strong>Warning before download:</strong> Downloading a PDF places a readable copy
                   on your device. Only download if you trust this device and its storage location.
@@ -380,19 +385,19 @@ export default function ReportsPage() {
                     type="checkbox"
                     checked={ackDownloadWarning}
                     onChange={(e) => setAckDownloadWarning(e.target.checked)}
-                    className="h-4 w-4 accent-stone-900"
+                    className="h-4 w-4 accent-[#73223A]"
                   />
                   <span>I understand the device storage warning and want to download the PDF.</span>
                 </label>
               </div>
 
               {statusMsg ? (
-                <p role="status" className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+                <p role="status" className="rounded-md border border-[#C3D9C8] bg-[#E4ECE6] px-3 py-2 text-sm text-[#2F5A3D]">
                   {statusMsg}
                 </p>
               ) : null}
               {errorMsg ? (
-                <p role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+                <p role="alert" className="rounded-md border border-[#E2B4BE] bg-[#F3E6EA] px-3 py-2 text-sm text-[#73223A]">
                   {errorMsg}
                 </p>
               ) : null}
@@ -402,7 +407,7 @@ export default function ReportsPage() {
                   type="button"
                   onClick={handleSaveReportSelection}
                   disabled={saving}
-                  className="min-h-11 border border-stone-900 bg-white px-4 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100 disabled:opacity-50"
+                  className="min-h-11 rounded-md border border-[#73223A] bg-white px-4 py-2 text-sm font-semibold text-[#73223A] hover:bg-[#F3E6EA] disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : 'Save Report Selection'}
                 </button>
@@ -411,7 +416,7 @@ export default function ReportsPage() {
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={!ackDownloadWarning}
-                  className="min-h-11 bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-11 rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Download PDF Summary
                 </button>
@@ -437,24 +442,24 @@ export default function ReportsPage() {
               />
             ) : null}
 
-            <section aria-label="Share history" className="border border-stone-300 bg-white p-5">
-              <h3 className="font-serif text-lg font-bold text-stone-900">
+            <section aria-label="Share history" className="rounded-lg border border-[#E5DDD0] bg-white p-6">
+              <h2 className="font-serif text-xl font-bold text-[#1C1917]">
                 Handoff Log ({shares.length})
-              </h3>
+              </h2>
               {shares.length === 0 ? (
-                <p className="mt-2 text-xs text-stone-600">No recipient channels opened yet.</p>
+                <p className="mt-2 text-xs text-[#6E675F]">No recipient channels opened yet.</p>
               ) : (
                 <ul className="mt-3 space-y-2">
                   {shares.map((s) => (
                     <li
                       key={s.id}
-                      className="flex flex-wrap items-center justify-between gap-2 border border-stone-200 bg-stone-50 p-3 text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E5DDD0] bg-[#FAF7F2] p-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-stone-900">
+                        <p className="font-semibold text-[#1C1917]">
                           {s.referral_name || 'Recipient'} — {s.report_title || 'Report'}
                         </p>
-                        <p className="text-stone-600">
+                        <p className="text-[#6E675F]">
                           {new Date(s.created_at).toLocaleString()}
                           {s.notes ? ` • ${s.notes}` : ''}
                         </p>
@@ -464,7 +469,7 @@ export default function ReportsPage() {
                         aria-label="Handoff delivery status"
                         value={s.delivery_status}
                         onChange={(e) => handleUpdateShareStatus(s.id, e.target.value)}
-                        className="min-h-11 border border-stone-400 bg-white px-2 py-1 text-xs"
+                        className="min-h-11 rounded-md border border-[#D8CFC0] bg-white px-2 py-1 text-xs"
                       >
                         {SHARE_STATUS_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -479,7 +484,7 @@ export default function ReportsPage() {
             </section>
           </>
         )}
-      </main>
-    </div>
+      </div>
+    </WorkspaceLayout>
   );
 }

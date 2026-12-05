@@ -24,7 +24,7 @@ export default function ProtectedRoute({ children }) {
 
   if (state.loading) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-12 font-sans text-sm text-stone-600" role="status">
+      <main className="mx-auto max-w-3xl px-4 py-12 text-sm text-[#6E675F]" role="status">
         Checking session...
       </main>
     );

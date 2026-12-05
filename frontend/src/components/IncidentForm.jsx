@@ -65,12 +65,12 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
   }
 
   return (
-    <div className="space-y-5 font-sans">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-11 items-center border border-stone-400 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100"
+          className="inline-flex min-h-11 items-center rounded-md border border-[#D8CFC0] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F4EFE6]"
         >
           Back
         </button>
@@ -79,7 +79,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
           type="button"
           onClick={() => setInDanger((prev) => !prev)}
           aria-expanded={inDanger}
-          className="inline-flex min-h-11 items-center border border-red-700 bg-red-50 px-4 py-2 text-sm font-medium text-red-900 hover:bg-red-100"
+          className="inline-flex min-h-11 items-center rounded-md border border-[#C89AA8] bg-[#F3E6EA] px-4 py-2 text-sm font-semibold text-[#73223A] hover:bg-[#EAD4DB]"
         >
           I&apos;m in immediate danger
         </button>
@@ -87,13 +87,13 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
 
       {inDanger ? <EmergencyBanner onDismiss={() => setInDanger(false)} /> : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4 border border-stone-300 bg-white p-6">
-        <p className="text-xs text-stone-600">
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-[#E5DDD0] bg-white p-6">
+        <p className="text-xs text-[#6E675F]">
           Every field is optional. Record only what you feel comfortable saving right now.
         </p>
 
         <div>
-          <label htmlFor="incident-title" className="block text-sm font-medium text-stone-800">
+          <label htmlFor="incident-title" className="block text-sm font-medium text-[#1C1917]">
             Short label (optional)
           </label>
           <input
@@ -102,19 +102,19 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g., March Telegram messages"
-            className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="incident-category" className="block text-sm font-medium text-stone-800">
+          <label htmlFor="incident-category" className="block text-sm font-medium text-[#1C1917]">
             Category (optional)
           </label>
           <select
             id="incident-category"
             value={incidentType}
             onChange={(e) => setIncidentType(e.target.value)}
-            className="mt-1 min-h-11 w-full border border-stone-400 bg-white px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
           >
             <option value="">Select a category (optional)</option>
             {INCIDENT_CATEGORIES.map((cat) => (
@@ -126,7 +126,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
         </div>
 
         <div>
-          <label htmlFor="incident-narrative" className="block text-sm font-medium text-stone-800">
+          <label htmlFor="incident-narrative" className="block text-sm font-medium text-[#1C1917]">
             What happened (narrative, optional)
           </label>
           <textarea
@@ -135,13 +135,13 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe what happened in your own words..."
-            className="mt-1 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="incident-datetime" className="block text-sm font-medium text-stone-800">
+            <label htmlFor="incident-datetime" className="block text-sm font-medium text-[#1C1917]">
               Date &amp; time (optional)
             </label>
             <input
@@ -149,12 +149,12 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
               type="datetime-local"
               value={occurredAt}
               onChange={(e) => setOccurredAt(e.target.value)}
-              className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+              className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="incident-platform" className="block text-sm font-medium text-stone-800">
+            <label htmlFor="incident-platform" className="block text-sm font-medium text-[#1C1917]">
               Platform (optional)
             </label>
             <input
@@ -163,13 +163,13 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
               value={platform}
               onChange={(e) => setPlatform(e.target.value)}
               placeholder="e.g., Telegram, Facebook, TikTok, X"
-              className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+              className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="incident-accounts" className="block text-sm font-medium text-stone-800">
+          <label htmlFor="incident-accounts" className="block text-sm font-medium text-[#1C1917]">
             Account handle or links (optional)
           </label>
           <input
@@ -178,14 +178,14 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
             value={perpetratorHandle}
             onChange={(e) => setPerpetratorHandle(e.target.value)}
             placeholder="e.g., @username or profile URL"
-            className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
           />
         </div>
 
         {statusMsg ? (
           <p
             role="status"
-            className="border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-900"
+            className="rounded-md border border-[#C3D9C8] bg-[#E4ECE6] px-3 py-2 text-sm text-[#2F5A3D]"
           >
             {statusMsg}
           </p>
@@ -194,7 +194,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
         {errorMsg ? (
           <p
             role="alert"
-            className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800"
+            className="rounded-md border border-[#E2B4BE] bg-[#F3E6EA] px-3 py-2 text-sm text-[#73223A]"
           >
             {errorMsg}
           </p>
@@ -203,7 +203,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
         <button
           type="submit"
           disabled={saving}
-          className="min-h-11 w-full bg-stone-900 px-5 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60 sm:w-auto"
+          className="min-h-11 w-full rounded-md bg-[#73223A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#5B192D] disabled:opacity-60 sm:w-auto"
         >
           {saving ? 'Saving...' : 'Save Draft'}
         </button>

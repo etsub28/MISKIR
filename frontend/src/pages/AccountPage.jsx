@@ -83,43 +83,46 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
       <Masthead />
 
-      <main className="mx-auto max-w-md px-4 py-8 font-sans">
-        <div className="border border-stone-300 bg-white p-6">
-          <h2 className="font-serif text-2xl font-bold text-stone-900">
+      <main className="mx-auto max-w-md px-4 py-10">
+        <div className="rounded-lg border border-[#E5DDD0] bg-white p-6 shadow-xs sm:p-7">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#73223A]">
+            Private Workspace Access
+          </p>
+          <h1 className="mt-1 font-serif text-2xl font-bold text-[#1C1917]">
             {currentUser ? 'Your Account' : mode === 'login' ? 'Sign In' : 'Create Account'}
-          </h2>
+          </h1>
 
           {checkingSession ? (
-            <p className="mt-4 text-sm text-stone-600" role="status">
+            <p className="mt-4 text-sm text-[#6E675F]" role="status">
               Checking session...
             </p>
           ) : currentUser ? (
             <div className="mt-4 space-y-4">
-              <p className="text-sm text-stone-700">
-                Signed in as <strong className="text-stone-900">{currentUser.identifier}</strong>.
+              <p className="text-sm text-[#5C554E]">
+                Signed in as <strong className="text-[#1C1917]">{currentUser.identifier}</strong>.
               </p>
 
               <div className="flex flex-col gap-3">
                 <Link
                   to="/dashboard"
-                  className="inline-flex min-h-11 w-full items-center justify-center bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D]"
                 >
-                  Open Workspace Dashboard
+                  Open Private Workspace →
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="min-h-11 w-full border border-stone-400 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100"
+                  className="min-h-11 w-full rounded-md border border-[#D8CFC0] bg-white px-4 py-2 text-sm font-medium text-[#1C1917] hover:bg-[#F4EFE6]"
                 >
                   Sign Out
                 </button>
                 <button
                   type="button"
                   onClick={handleDeleteAccount}
-                  className="min-h-11 w-full border border-red-300 px-4 py-2 text-sm font-medium text-red-800 hover:bg-red-50"
+                  className="min-h-11 w-full rounded-md border border-[#E2B4BE] px-4 py-2 text-sm font-medium text-[#73223A] hover:bg-[#F3E6EA]"
                 >
                   Delete Account Permanently
                 </button>
@@ -130,17 +133,17 @@ export default function AccountPage() {
               <div
                 role="tablist"
                 aria-label="Account mode"
-                className="mt-4 grid grid-cols-2 border border-stone-300"
+                className="mt-4 grid grid-cols-2 rounded-md border border-[#E5DDD0] bg-[#F4EFE6] p-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={mode === 'login'}
                   onClick={() => switchMode('login')}
-                  className={`min-h-11 px-3 py-2 text-sm font-medium ${
+                  className={`min-h-11 rounded px-3 py-2 text-sm font-semibold transition-colors ${
                     mode === 'login'
-                      ? 'bg-stone-900 text-white'
-                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100'
+                      ? 'bg-[#73223A] text-white'
+                      : 'text-[#5C554E] hover:text-[#1C1917]'
                   }`}
                 >
                   Sign In
@@ -150,10 +153,10 @@ export default function AccountPage() {
                   role="tab"
                   aria-selected={mode === 'register'}
                   onClick={() => switchMode('register')}
-                  className={`min-h-11 px-3 py-2 text-sm font-medium ${
+                  className={`min-h-11 rounded px-3 py-2 text-sm font-semibold transition-colors ${
                     mode === 'register'
-                      ? 'bg-stone-900 text-white'
-                      : 'bg-stone-50 text-stone-700 hover:bg-stone-100'
+                      ? 'bg-[#73223A] text-white'
+                      : 'text-[#5C554E] hover:text-[#1C1917]'
                   }`}
                 >
                   Create Account
@@ -164,7 +167,7 @@ export default function AccountPage() {
                 <div>
                   <label
                     htmlFor="identifier"
-                    className="block text-sm font-medium text-stone-800"
+                    className="block text-sm font-medium text-[#1C1917]"
                   >
                     Username or email
                   </label>
@@ -176,14 +179,14 @@ export default function AccountPage() {
                     autoComplete="username"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+                    className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="password"
-                    className="block text-sm font-medium text-stone-800"
+                    className="block text-sm font-medium text-[#1C1917]"
                   >
                     Password {mode === 'register' ? '(min 10 characters)' : ''}
                   </label>
@@ -196,12 +199,12 @@ export default function AccountPage() {
                     autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="mt-1 min-h-11 w-full border border-stone-400 px-3 py-2 text-sm text-stone-900 focus:border-stone-900 focus:outline-none"
+                    className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 {error ? (
-                  <p role="alert" className="border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+                  <p role="alert" className="rounded-md border border-[#E2B4BE] bg-[#F3E6EA] px-3 py-2 text-sm text-[#73223A]">
                     {error}
                   </p>
                 ) : null}
@@ -209,7 +212,7 @@ export default function AccountPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-11 w-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60"
+                  className="min-h-11 w-full rounded-md bg-[#73223A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5B192D] disabled:opacity-60"
                 >
                   {submitting
                     ? 'Please wait...'
@@ -221,10 +224,10 @@ export default function AccountPage() {
             </>
           )}
 
-          <p className="mt-5 border-t border-stone-200 pt-4 text-xs leading-relaxed text-stone-600">
+          <p className="mt-5 border-t border-[#EFEAE2] pt-4 text-xs leading-relaxed text-[#6E675F]">
             Privacy note: Accounts collect only a username or email and password—never your name,
-            phone, or location. Evidence image files remain in your browser.{' '}
-            <Link to="/privacy" className="font-medium text-stone-900 underline">
+            phone, or location. Evidence image files stay in your browser.{' '}
+            <Link to="/privacy" className="font-semibold text-[#73223A] underline">
               Read full privacy details
             </Link>
             .

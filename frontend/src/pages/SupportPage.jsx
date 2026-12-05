@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Masthead from '../components/Masthead.jsx';
 import { api } from '../api/client.js';
 
@@ -26,29 +27,38 @@ export default function SupportPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1C1917]">
       <Masthead />
 
-      <main className="mx-auto max-w-4xl px-4 py-8 font-sans">
-        <h2 className="font-serif text-2xl font-bold text-stone-900">Support Directory</h2>
+      <main className="mx-auto max-w-4xl px-4 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-serif text-3xl font-bold text-[#1C1917]">Support Directory</h1>
+          <Link
+            to="/dashboard"
+            className="inline-flex min-h-11 items-center rounded-md border border-[#D8CFC0] bg-white px-4 py-2 text-xs font-semibold text-[#73223A] hover:bg-[#F4EFE6]"
+          >
+            Private Workspace →
+          </Link>
+        </div>
+
         <p
           role="note"
-          className="mt-2 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+          className="mt-3 rounded-lg border border-[#E6D4B8] bg-[#FAF3E6] px-4 py-3 text-sm text-[#5E4720]"
         >
           <strong>Important notice:</strong> Service availability can change. Entries marked as
           placeholders have not yet been verified and must be checked before use.
         </p>
 
         {loading ? (
-          <p className="mt-6 text-sm text-stone-600" role="status">
+          <p className="mt-6 text-sm text-[#6E675F]" role="status">
             Loading directory...
           </p>
         ) : error ? (
-          <p role="alert" className="mt-6 border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p role="alert" className="mt-6 rounded-lg border border-[#E2B4BE] bg-[#F3E6EA] px-4 py-3 text-sm text-[#73223A]">
             {error}
           </p>
         ) : referrals.length === 0 ? (
-          <p className="mt-6 border border-stone-300 bg-white p-5 text-sm text-stone-700">
+          <p className="mt-6 rounded-lg border border-[#E5DDD0] bg-white p-5 text-sm text-[#5C554E]">
             No support entries available yet.
           </p>
         ) : (
@@ -61,21 +71,21 @@ export default function SupportPage() {
               const isEmail = item.contact_method === 'email' || item.is_demo;
 
               return (
-                <li key={item.id} className="border border-stone-300 bg-white p-5">
+                <li key={item.id} className="rounded-lg border border-[#E5DDD0] bg-white p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-stone-900">{item.name}</h3>
-                      <p className="mt-0.5 text-xs uppercase tracking-wide text-stone-600">
+                      <h2 className="font-serif text-xl font-bold text-[#1C1917]">{item.name}</h2>
+                      <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#8A8177]">
                         Category: {item.category}
                       </p>
                     </div>
                     <span
-                      className={`rounded px-2 py-1 text-xs font-medium ${
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                         item.is_demo
-                          ? 'bg-sky-100 text-sky-900'
+                          ? 'bg-[#F3E6EA] text-[#73223A]'
                           : item.verified_at
-                            ? 'bg-emerald-100 text-emerald-900'
-                            : 'bg-amber-100 text-amber-900'
+                            ? 'bg-[#E4ECE6] text-[#2F5A3D]'
+                            : 'bg-[#F2EAD8] text-[#6E562A]'
                       }`}
                     >
                       {item.is_demo
@@ -87,12 +97,12 @@ export default function SupportPage() {
                   </div>
 
                   {item.description ? (
-                    <p className="mt-3 text-sm leading-relaxed text-stone-700">
+                    <p className="mt-3 text-sm leading-relaxed text-[#5C554E]">
                       {item.description}
                     </p>
                   ) : null}
 
-                  <div className="mt-3 space-y-1 text-xs text-stone-600">
+                  <div className="mt-3 space-y-1 text-xs text-[#6E675F]">
                     <p>
                       <strong>Last verified:</strong> {verifiedLabel}
                     </p>
@@ -107,19 +117,19 @@ export default function SupportPage() {
                     {isTel && item.contact_value ? (
                       <a
                         href={`tel:${item.contact_value.replace(/[^+\d]/g, '')}`}
-                        className="inline-flex min-h-11 items-center border border-stone-900 px-4 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100"
+                        className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-4 py-2 text-sm font-semibold text-[#73223A] hover:bg-[#F3E6EA]"
                       >
                         Call {item.contact_value}
                       </a>
                     ) : isEmail && item.contact_value ? (
                       <a
                         href={`mailto:${item.contact_value}`}
-                        className="inline-flex min-h-11 items-center border border-stone-900 px-4 py-2 text-sm font-medium text-stone-900 hover:bg-stone-100"
+                        className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-4 py-2 text-sm font-semibold text-[#73223A] hover:bg-[#F3E6EA]"
                       >
                         Email {item.contact_value}
                       </a>
                     ) : (
-                      <p className="border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-700">
+                      <p className="rounded-md border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-2 text-xs text-[#5C554E]">
                         {item.contact_value || 'No verified contact channel configured yet.'}
                       </p>
                     )}
