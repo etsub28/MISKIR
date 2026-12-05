@@ -8,7 +8,7 @@ const SEED_REFERRALS = [
     description:
       'Demo/Mock recipient for testing the export review and handoff workflow. No external message is ever sent.',
     contact_method: 'demo',
-    contact_value: 'demo-recipient@example.invalid',
+    contact_value: 'etsubberihun09@gmail.com',
     languages: ['Amharic', 'English'],
     is_demo: true,
     is_placeholder: false,

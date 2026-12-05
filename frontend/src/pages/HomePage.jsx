@@ -161,7 +161,7 @@ export default function HomePage() {
         {/* Bottom 4 cards + rose callout card */}
         <section
           aria-label="Informational sections"
-          className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+          className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {FEATURED_SECTIONS.map((item) => (
             <ArticleCard
@@ -177,47 +177,6 @@ export default function HomePage() {
             />
           ))}
 
-          <aside className="relative flex flex-col justify-between overflow-hidden rounded-lg border border-[#E4C8D1] bg-[#F3E6EA] p-5">
-            <div>
-              <svg
-                viewBox="0 0 80 80"
-                className="pointer-events-none absolute -right-2 -top-2 h-20 w-20 text-[#9B4D64] opacity-30"
-                aria-hidden="true"
-              >
-                <path
-                  d="M15 65C28 40 44 26 68 15c-6 24-22 42-53 50z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </svg>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#73223A]">
-                Informational
-              </span>
-              <h2 className="mt-1 font-serif text-xl font-bold leading-snug text-[#1C1917]">
-                Private Documentation Space
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-[#5C554E]">
-                Create an account with only a username or email and password—no real name, phone,
-                or location required.
-              </p>
-            </div>
-
-            <div className="mt-4 space-y-2">
-              <Link
-                to="/account"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#73223A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#5B192D]"
-              >
-                Sign In or Create Account
-              </Link>
-              <Link
-                to="/support"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[#C89AA8] bg-white/80 px-4 py-2 text-xs font-semibold text-[#73223A] hover:bg-white"
-              >
-                Support Directory
-              </Link>
-            </div>
-          </aside>
         </section>
       </main>
 

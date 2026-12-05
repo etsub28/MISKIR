@@ -31,6 +31,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
     initialValues.perpetrator_handle || ''
   );
   const [inDanger, setInDanger] = useState(false);
+  const [screenshot, setScreenshot] = useState(null);
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -57,7 +58,7 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
     };
 
     try {
-      await onSave(payload);
+      await onSave(payload, screenshot);
       setStatusMsg('Draft saved');
     } catch (err) {
       setErrorMsg(err.message || 'Could not save draft');
@@ -180,6 +181,28 @@ export default function IncidentForm({ initialValues = {}, onSave, onBack, savin
             placeholder="e.g., @username or profile URL"
             className="mt-1 min-h-11 w-full rounded-md border border-[#D8CFC0] bg-[#FAF7F2] px-3 py-2 text-sm text-[#1C1917] focus:border-[#73223A] focus:bg-white focus:outline-none"
           />
+        </div>
+
+        <div>
+          <label htmlFor="incident-screenshot" className="block text-sm font-medium text-[#1C1917]">
+            Screenshot or image (optional)
+          </label>
+          <input
+            id="incident-screenshot"
+            type="file"
+            accept="image/*"
+            onChange={(e) => setScreenshot(e.target.files?.[0] || null)}
+            className="mt-1 block w-full text-sm text-[#5C554E] file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#73223A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#5B192D]"
+          />
+          <p className="mt-1 text-[11px] text-[#6E675F]">
+            The image stays in your browser — only its name, size, and SHA-256 fingerprint are
+            saved. You can redact it later in the Evidence Vault.
+          </p>
+          {screenshot ? (
+            <p className="mt-1 text-xs text-[#1C1917]">
+              Attached: <strong>{screenshot.name}</strong>
+            </p>
+          ) : null}
         </div>
 
         {statusMsg ? (

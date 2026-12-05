@@ -4,7 +4,7 @@ import WorkspaceLayout from '../components/WorkspaceLayout.jsx';
 import IncidentForm from '../components/IncidentForm.jsx';
 import RedactionCanvas from '../components/RedactionCanvas.jsx';
 import { api } from '../api/client.js';
-import { formatBytes } from '../utils/hash.js';
+import { formatBytes, sha256Hex } from '../utils/hash.js';
 
 export default function IncidentDetailPage() {
   const { id } = useParams();
@@ -50,16 +50,34 @@ export default function IncidentDetailPage() {
     };
   }, [id, isNew]);
 
-  async function handleSave(payload) {
+  async function handleSave(payload, screenshotFile) {
     setSaving(true);
     try {
+      let incidentId = id;
       if (isNew) {
         const res = await api.post('/api/incidents', payload);
         setIncident(res.incident);
+        incidentId = res.incident.id;
         navigate(`/incidents/${res.incident.id}`, { replace: true });
       } else {
         const res = await api.patch(`/api/incidents/${id}`, payload);
         setIncident(res.incident);
+      }
+
+      if (screenshotFile && incidentId) {
+        const digest = await sha256Hex(screenshotFile);
+        const evRes = await api.post('/api/evidence', {
+          incident_id: incidentId,
+          file_name: screenshotFile.name,
+          mime_type: screenshotFile.type || 'application/octet-stream',
+          byte_size: screenshotFile.size,
+          sha256_original: digest,
+          sha256_redacted: null,
+          has_redacted_copy: false,
+          redaction_count: 0,
+          notes: 'Screenshot attached when reporting the incident',
+        });
+        setEvidenceList((prev) => [evRes.evidence, ...prev]);
       }
     } finally {
       setSaving(false);
