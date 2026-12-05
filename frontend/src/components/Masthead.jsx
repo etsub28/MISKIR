@@ -48,8 +48,8 @@ export default function Masthead({
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <div className="flex items-center gap-3">
           <Link
-            to="/"
-            aria-label={`${brandTitle} — home`}
+            to="/account"
+            aria-label={`${brandTitle} — go to account sign in`}
             className="inline-flex min-h-11 items-center gap-3 rounded px-1 focus:outline-2 focus:outline-offset-2 focus:outline-[#73223A]"
           >
             <img
