@@ -2,17 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const SECTION_LINKS = [
-  { label: 'Latest Stories', href: '/#latest-stories' },
-  { label: 'Community', href: '/#community' },
-  { label: 'Digital Life', href: '/#digital-life' },
-  { label: 'Rights & Resources', href: '/#rights-resources' },
-  { label: 'Voices', href: '/#voices' },
-  { label: 'Editorial', href: '/#editorial' },
+  { label: 'Top Stories', href: '/#latest-stories' },
+  { label: 'Skincare', href: '/#community' },
+  { label: 'Celebrity', href: '/#digital-life' },
+  { label: 'Beauty', href: '/#rights-resources' },
+  { label: 'Style', href: '/#voices' },
+  { label: 'Roundup', href: '/#editorial' },
 ];
 
 export default function Masthead({
   brandTitle = 'Miskir',
   brandSubtitle = 'Informational. Digital Life. Community.',
+  showAccountButton = true,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -47,8 +48,8 @@ export default function Masthead({
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <div className="flex items-center gap-3">
           <Link
-            to="/account"
-            aria-label={`${brandTitle} — go to account sign in`}
+            to="/"
+            aria-label={`${brandTitle} — home`}
             className="inline-flex min-h-11 items-center gap-3 rounded px-1 focus:outline-2 focus:outline-offset-2 focus:outline-[#73223A]"
           >
             <img
@@ -78,21 +79,25 @@ export default function Masthead({
               {item.label}
             </a>
           ))}
-          <Link
-            to="/account"
-            className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-3.5 py-2 text-xs font-semibold text-[#73223A] hover:bg-[#73223A] hover:text-white"
-          >
-            Account
-          </Link>
+          {showAccountButton ? (
+            <Link
+              to="/account"
+              className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-3.5 py-2 text-xs font-semibold text-[#73223A] hover:bg-[#73223A] hover:text-white"
+            >
+              Account
+            </Link>
+          ) : null}
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            to="/account"
-            className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-3 py-2 text-xs font-semibold text-[#73223A]"
-          >
-            Account
-          </Link>
+          {showAccountButton ? (
+            <Link
+              to="/account"
+              className="inline-flex min-h-11 items-center rounded-md border border-[#73223A] px-3 py-2 text-xs font-semibold text-[#73223A]"
+            >
+              Account
+            </Link>
+          ) : null}
           <button
             type="button"
             aria-expanded={menuOpen}
