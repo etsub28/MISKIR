@@ -28,7 +28,7 @@ if (isProd) {
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+    origin: (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').replace(/\/+$/, ''),
     credentials: true,
   })
 );
