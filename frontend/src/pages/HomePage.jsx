@@ -5,26 +5,26 @@ import ArticleCard from '../components/ArticleCard.jsx';
 const TOP_NOTES = [
   {
     id: 'latest-stories',
-    section: 'Latest Stories',
-    title: 'Understanding Online Harassment Patterns',
+    section: 'Lifestyle',
+    title: 'The Art of the Habesha Coffee Ceremony',
     summary:
-      'Educational overview of impersonation, doxxing, and targeted abuse, and why keeping dated personal notes helps clarify timelines.',
+      'From roasting green beans to the three rounds of serving, a look at the ritual that anchors hospitality across Ethiopia.',
     imageSrc: '/images/top-1.jpg',
   },
   {
     id: 'digital-life',
-    section: 'Digital Life',
-    title: 'Account Privacy & Local Screenshot Copies',
+    section: 'Celebrity',
+    title: 'Ethiopian Musicians Take European Stages',
     summary:
-      'Practical steps for enabling two-factor authentication, reviewing permissions, and organizing original files on your own device.',
+      'Addis-born artists are selling out shows abroad, blending traditional azmari sounds with modern pop for global audiences.',
     imageSrc: '/images/top-2.jpg',
   },
   {
     id: 'voices',
-    section: 'Voices',
-    title: 'Documenting at Your Own Pace',
+    section: 'Culture',
+    title: 'Addis Ababa Art Scene Comes Alive',
     summary:
-      'Reflections on recording only what feels comfortable right now—knowing nothing is shared unless you review and confirm it.',
+      'New galleries, weekend markets, and street murals are turning the capital into a buzzing canvas for young creators.',
     imageSrc: '/images/top-3.jpg',
   },
 ];
