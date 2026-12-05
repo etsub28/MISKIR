@@ -81,15 +81,6 @@ export default function HomePage() {
       />
 
       <main className="mx-auto max-w-6xl px-4 py-6">
-        <div
-          role="note"
-          className="mb-6 rounded-md border border-[#E5DDD0] bg-[#F4EFE6] px-4 py-2.5 text-xs text-[#5C554E]"
-        >
-          <strong className="uppercase tracking-wider text-[#73223A]">Informational Notice:</strong>{' '}
-          All sections below provide general educational information only and are not news reporting
-          or legal advice.
-        </div>
-
         {/* Hero + Top Stories column */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="overflow-hidden rounded-lg border border-[#E5DDD0] bg-[#EAE2E0] lg:col-span-2">
